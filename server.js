@@ -103,6 +103,9 @@ app.post('/api/upload', requireAuth, upload.single('file'), async (req, res) => 
       slug,
       title: title || slug,
       screenshot: screenshot || '',
+      description: req.body.description || '',
+      externalUrl: req.body.externalUrl || '',
+      srcDownloadUrl: req.body.srcDownloadUrl || '',
       createdAt: new Date().toISOString(),
       active: true
     };
@@ -161,7 +164,10 @@ app.get('/api/projects', requireAuth, async (req, res) => {
         active: meta.active !== false,
         date: new Date(meta.createdAt).toLocaleDateString(),
         size: fileCount,
-        screenshot: meta.screenshot || ''
+        screenshot: meta.screenshot || '',
+        description: meta.description || '',
+        externalUrl: meta.externalUrl || '',
+        srcDownloadUrl: meta.srcDownloadUrl || ''
       });
     }
 
@@ -199,7 +205,10 @@ app.get('/api/projects/public', async (req, res) => {
         title: meta.title,
         date: new Date(meta.createdAt).toLocaleDateString(),
         size: fileCount,
-        screenshot: meta.screenshot || ''
+        screenshot: meta.screenshot || '',
+        description: meta.description || '',
+        externalUrl: meta.externalUrl || '',
+        srcDownloadUrl: meta.srcDownloadUrl || ''
       });
     }
 
@@ -223,6 +232,34 @@ app.post('/api/projects/:slug/toggle', requireAuth, async (req, res) => {
     await fs.writeJson(metaPath, meta);
 
     res.json({ success: true, active: meta.active });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+});
+
+// Edit project metadata
+app.post('/api/projects/:slug/edit', requireAuth, async (req, res) => {
+  try {
+    const { slug } = req.params;
+    const metaPath = path.join(PROJECTS_DIR, slug, '.ngasih-meta.json');
+
+    if (!await fs.pathExists(metaPath)) {
+      return res.status(404).json({ success: false, message: 'Project not found' });
+    }
+
+    const meta = await fs.readJson(metaPath);
+    const { title, description, externalUrl, srcDownloadUrl, screenshot } = req.body;
+
+    if (title !== undefined) meta.title = title;
+    if (description !== undefined) meta.description = description;
+    if (externalUrl !== undefined) meta.externalUrl = externalUrl;
+    if (srcDownloadUrl !== undefined) meta.srcDownloadUrl = srcDownloadUrl;
+    if (screenshot !== undefined) meta.screenshot = screenshot;
+
+    meta.updatedAt = new Date().toISOString();
+    await fs.writeJson(metaPath, meta);
+
+    res.json({ success: true, message: 'Project updated' });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
   }
