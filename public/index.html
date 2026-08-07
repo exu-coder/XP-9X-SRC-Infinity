@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SXP 9X SRC</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #0a0a0f;
+  --bg-elevated: rgba(10,10,15,0.85);
+  --bg-card: rgba(20,20,35,0.6);
+  --bg-hover: rgba(30,30,50,0.5);
+  --border: rgba(255,255,255,0.06);
+  --border-hover: rgba(139,195,247,0.2);
+  --text: #f0f4f8;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --accent: #60a5fa;
+  --accent-2: #38bdf8;
+  --accent-gradient: linear-gradient(135deg, #60a5fa 0%, #38bdf8 50%, #22d3ee 100%);
+  --success: #4ade80;
+  --danger: #f87171;
+  --warning: #fbbf24;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+/* ===== USER GALLERY - SKY BACKGROUND ===== */
+.user-bg {
+  background: url('bg-user.jpg') center/cover fixed no-repeat;
+  min-height: 100vh;
+  position: relative;
+}
+.user-bg::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10,20,40,0.3) 0%, rgba(10,10,15,0.85) 100%);
+  backdrop-filter: blur(2px);
+  z-index: 0;
+}
+
+.gal-wrap { 
+  position: relative; 
+  z-index: 1; 
+  max-width: 1200px; 
+  margin: 0 auto; 
+  padding: 48px 24px; 
+}
+
+.gal-header { 
+  text-align: center; 
+  margin-bottom: 48px; 
+  padding-bottom: 32px; 
+  border-bottom: 1px solid rgba(255,255,255,0.08); 
+}
+.gal-header .brand { 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  gap: 16px; 
+  margin-bottom: 16px; 
+}
+.gal-header .brand .logo-icon {
+  width: 48px; 
+  height: 48px; 
+  border-radius: 14px;
+  background: var(--accent-gradient);
+  display: flex; 
+  align-items: center; 
+  justify-content: center;
+  box-shadow: 0 8px 32px rgba(96,165,250,0.3);
+}
+.gal-header .brand .logo-icon svg {
+  width: 26px; 
+  height: 26px; 
+  stroke: white; 
+  stroke-width: 2; 
+  fill: none;
+}
+.gal-header h1 {
+  font-size: 38px; 
+  font-weight: 800;
+  background: linear-gradient(135deg, #60a5fa 0%, #38bdf8 50%, #22d3ee 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.03em;
+}
+.gal-header p { 
+  font-size: 16px; 
+  color: var(--text-secondary); 
+  font-weight: 400; 
+}
+
+.gal-grid { 
+  display: grid; 
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); 
+  gap: 24px; 
+}
+
+.project-card {
+  background: rgba(20,25,45,0.7);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.06);
+  backdrop-filter: blur(20px);
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+.project-card:hover {
+  border-color: var(--border-hover);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 40px rgba(96,165,250,0.08);
+  transform: translateY(-4px);
+}
+.project-card .thumb {
+  width: 100%;
+  aspect-ratio: 16/10;
+  background: linear-gradient(135deg, #1a2035 0%, #252a45 100%);
+  position: relative;
+  overflow: hidden;
+}
+.project-card .thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.project-card:hover .thumb img { transform: scale(1.04); }
+.project-card .thumb .overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10,15,30,0.9) 0%, rgba(10,15,30,0.5) 50%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 24px;
+  gap: 12px;
+}
+.project-card:hover .thumb .overlay { opacity: 1; }
+.project-card .thumb .overlay .actions {
+  display: flex;
+  gap: 10px;
+}
+.project-card .thumb .overlay .actions a {
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.project-card .thumb .overlay .actions a svg {
+  width: 16px; 
+  height: 16px; 
+  stroke: currentColor; 
+  stroke-width: 2; 
+  fill: none;
+}
+.project-card .thumb .overlay .visit {
+  background: var(--accent-gradient);
+  color: white;
+  box-shadow: 0 4px 15px rgba(96,165,250,0.3);
+}
+.project-card .thumb .overlay .visit:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(96,165,250,0.4);
+}
+.project-card .thumb .overlay .dl {
+  background: rgba(255,255,255,0.1);
+  color: var(--text);
+  border: 1px solid rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+}
+.project-card .thumb .overlay .dl:hover {
+  background: rgba(255,255,255,0.15);
+}
+.project-card .thumb .no-img {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  gap: 12px;
+}
+.project-card .thumb .no-img svg {
+  width: 48px; 
+  height: 48px; 
+  stroke: #3f4560; 
+  stroke-width: 1; 
+  fill: none;
+}
+
+.project-card .info { padding: 20px 24px; }
+.project-card .info .top-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.project-card .info h3 {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text);
+}
+.project-card .info .status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--success);
+}
+.project-card .info .status .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 8px rgba(74,222,128,0.4);
+}
+.project-card .info .meta {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.project-card .info .path {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 10px;
+  font-family: 'SF Mono', monospace;
+  background: rgba(96,165,250,0.08);
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(96,165,250,0.12);
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 100px 20px;
+}
+.empty-state svg {
+  width: 64px; 
+  height: 64px; 
+  stroke: #2a3050; 
+  stroke-width: 1; 
+  fill: none; 
+  margin-bottom: 24px;
+}
+.empty-state h2 {
+  font-size: 20px; 
+  color: var(--text-secondary); 
+  margin-bottom: 8px; 
+  font-weight: 500;
+}
+.empty-state p { color: var(--text-muted); }
+
+/* ===== ADMIN LOGIN - KALI BG ===== */
+.admin-login-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px;
+  background: url('bg-admin.jpg') center/cover fixed no-repeat;
+  position: relative;
+}
+.admin-login-wrap::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.5) 0%, rgba(10,10,15,0.92) 100%);
+  backdrop-filter: blur(4px);
+}
+.admin-login-box {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+  background: rgba(15,15,25,0.8);
+  border-radius: 24px;
+  padding: 48px;
+  border: 1px solid rgba(255,255,255,0.06);
+  box-shadow: 0 25px 80px rgba(0,0,0,0.6);
+  backdrop-filter: blur(20px);
+}
+.admin-login-box .brand-center {
+  text-align: center;
+  margin-bottom: 36px;
+}
+.admin-login-box .brand-center .logo-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  background: var(--accent-gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  box-shadow: 0 8px 30px rgba(96,165,250,0.25);
+}
+.admin-login-box .brand-center .logo-icon svg {
+  width: 30px;
+  height: 30px;
+  stroke: white;
+  stroke-width: 2;
+  fill: none;
+}
+.admin-login-box .brand-center h2 {
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 6px;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.admin-login-box .brand-center p {
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.inp {
+  width: 100%;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.03);
+  color: var(--text);
+  font-size: 16px;
+  outline: none;
+  transition: all 0.2s;
+}
+.inp:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(96,165,250,0.1);
+  background: rgba(255,255,255,0.05);
+}
+.inp::placeholder { color: #4a5068; }
+
+.btn-pri {
+  width: 100%;
+  padding: 16px;
+  margin-top: 20px;
+  border-radius: 14px;
+  border: none;
+  background: var(--accent-gradient);
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 20px rgba(96,165,250,0.25);
+  letter-spacing: 0.02em;
+}
+.btn-pri:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 30px rgba(96,165,250,0.35);
+}
+
+.err {
+  color: var(--danger);
+  font-size: 13px;
+  margin-top: 14px;
+  display: none;
+  padding: 12px 16px;
+  background: rgba(248,113,113,0.06);
+  border-radius: 12px;
+  border: 1px solid rgba(248,113,113,0.12);
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  color: var(--text-muted);
+  font-size: 14px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.back-link:hover { color: var(--text); }
+.back-link svg {
+  width: 16px; 
+  height: 16px; 
+  stroke: currentColor; 
+  stroke-width: 2; 
+  fill: none;
+}
+
+/* ===== ADMIN DASHBOARD - KALI BG ===== */
+.admin-bg {
+  background: url('bg-admin.jpg') center/cover fixed no-repeat;
+  min-height: 100vh;
+  position: relative;
+}
+.admin-bg::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(10,10,15,0.92) 100%);
+  backdrop-filter: blur(4px);
+}
+
+.admin-main {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 36px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.admin-header h1 {
+  font-size: 28px;
+  font-weight: 800;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.02em;
+}
+.admin-header p {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.card {
+  background: rgba(20,25,45,0.7);
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.06);
+  padding: 32px;
+  margin-bottom: 24px;
+  backdrop-filter: blur(20px);
+}
+.card h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 24px;
+  color: var(--text);
+}
+
+.fld { margin-bottom: 20px; }
+.fld label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+.fld-hint {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+
+.slug-box {
+  display: flex;
+  align-items: center;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.08);
+  overflow: hidden;
+  background: rgba(255,255,255,0.02);
+}
+.slug-pre {
+  padding: 14px 16px;
+  font-size: 14px;
+  color: var(--text-muted);
+  background: rgba(255,255,255,0.03);
+  border-right: 1px solid rgba(255,255,255,0.06);
+  font-family: 'SF Mono', monospace;
+  white-space: nowrap;
+}
+.slug-box input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 14px 16px;
+  color: var(--text);
+  font-size: 16px;
+  outline: none;
+}
+
+.drop {
+  border: 2px dashed rgba(255,255,255,0.08);
+  border-radius: 20px;
+  padding: 60px 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  background: rgba(255,255,255,0.01);
+}
+.drop:hover, .drop.on {
+  border-color: var(--accent);
+  background: rgba(96,165,250,0.03);
+}
+.drop .ico {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 18px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(96,165,250,0.1) 0%, rgba(56,189,248,0.1) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(96,165,250,0.15);
+}
+.drop .ico svg {
+  width: 24px; 
+  height: 24px; 
+  stroke: var(--accent); 
+  stroke-width: 1.5; 
+  fill: none;
+}
+.drop p {
+  color: var(--text);
+  font-weight: 600;
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+.drop span {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.prog { display: none; margin-top: 24px; }
+.prog-bg {
+  background: rgba(255,255,255,0.04);
+  border-radius: 8px;
+  height: 6px;
+  overflow: hidden;
+}
+.prog-bar {
+  background: var(--accent-gradient);
+  height: 100%;
+  width: 0%;
+  transition: width 0.3s ease;
+  border-radius: 8px;
+}
+.prog-txt {
+  color: var(--text-muted);
+  font-size: 13px;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.msg {
+  display: none;
+  margin-top: 16px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.msg.ok {
+  background: rgba(74,222,128,0.08);
+  color: var(--success);
+  border: 1px solid rgba(74,222,128,0.15);
+}
+.msg.bad {
+  background: rgba(248,113,113,0.08);
+  color: var(--danger);
+  border: 1px solid rgba(248,113,113,0.15);
+}
+
+/* Admin project rows */
+.p-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px;
+  background: rgba(255,255,255,0.02);
+  border-radius: 14px;
+  margin-bottom: 10px;
+  border: 1px solid rgba(255,255,255,0.04);
+  transition: all 0.2s;
+}
+.p-row:hover {
+  background: rgba(255,255,255,0.04);
+  border-color: rgba(255,255,255,0.06);
+}
+.p-row .left { display: flex; align-items: center; gap: 16px; }
+.p-row .left .thumb-sm {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #1a2035 0%, #252a45 100%);
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.p-row .left .thumb-sm img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.p-row .left .thumb-sm .no-img {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.p-row .left .thumb-sm .no-img svg {
+  width: 20px; 
+  height: 20px; 
+  stroke: #3f4560; 
+  stroke-width: 1.5; 
+  fill: none;
+}
+.p-row .details h4 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+.p-row .details .meta {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.p-row .details .path {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-family: 'SF Mono', monospace;
+  margin-top: 4px;
+}
+.tag {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.tag.on {
+  background: rgba(74,222,128,0.1);
+  color: var(--success);
+}
+.tag.off {
+  background: rgba(248,113,113,0.1);
+  color: var(--danger);
+}
+.acts {
+  display: flex;
+  gap: 8px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.p-row:hover .acts, .p-row:focus-within .acts { opacity: 1; }
+.btn-sm {
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.06);
+  background: rgba(255,255,255,0.02);
+  color: var(--text-muted);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 500;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-sm:hover {
+  background: rgba(255,255,255,0.05);
+  color: var(--text);
+}
+.btn-sm svg {
+  width: 14px; 
+  height: 14px; 
+  stroke: currentColor; 
+  stroke-width: 2; 
+  fill: none;
+}
+.btn-sm.del:hover {
+  background: rgba(248,113,113,0.08);
+  color: var(--danger);
+  border-color: rgba(248,113,113,0.15);
+}
+.btn-sm.dl { color: var(--accent); }
+.btn-sm.dl:hover {
+  background: rgba(96,165,250,0.08);
+  border-color: rgba(96,165,250,0.15);
+}
+.btn-sec {
+  padding: 10px 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.06);
+  background: rgba(255,255,255,0.02);
+  color: var(--text-muted);
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 500;
+}
+.btn-sec:hover {
+  background: rgba(255,255,255,0.04);
+  color: var(--text);
+}
+
+.empty { text-align: center; padding: 60px 0; color: var(--text-muted); }
+
+.ss-input {
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.02);
+  color: var(--text);
+  font-size: 15px;
+  outline: none;
+  transition: all 0.2s;
+}
+.ss-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(96,165,250,0.1);
+}
+.ss-input::placeholder { color: #4a5068; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.project-card { animation: fadeIn 0.5s ease forwards; opacity: 0; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .gal-grid { grid-template-columns: 1fr; }
+  .admin-login-box { padding: 32px; }
+  .admin-main { padding: 24px 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== PUBLIC GALLERY - SKY BG ===== -->
+<div id="gallery-view" class="user-bg">
+  <div class="gal-wrap">
+    <div class="gal-header">
+      <div class="brand">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <h1>SXP 9X SRC</h1>
+      </div>
+      <p>Hosted projects collection</p>
+    </div>
+
+    <div id="projects-grid" class="gal-grid">
+      <div class="empty-state">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+        <h2>No projects yet</h2>
+        <p>Upload your first project from the admin panel</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ADMIN LOGIN - KALI BG ===== -->
+<div id="admin-login" style="display:none;" class="admin-bg">
+  <div class="admin-login-wrap">
+    <div class="admin-login-box">
+      <a class="back-link" onclick="showGallery()">
+        <svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Back to gallery
+      </a>
+      <div class="brand-center">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <h2>SXP 9X SRC</h2>
+        <p>Admin access</p>
+      </div>
+      <input type="password" id="password-input" class="inp" placeholder="Enter admin password" onkeypress="if(event.key==='Enter')login()">
+      <button class="btn-pri" onclick="login()">Sign in</button>
+      <p class="err" id="login-error">Incorrect password. Please try again.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ADMIN DASHBOARD - KALI BG ===== -->
+<div id="admin-dashboard" style="display:none;" class="admin-bg">
+  <div class="admin-main">
+    <a class="back-link" onclick="showGallery()">
+      <svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Back to gallery
+    </a>
+
+    <div class="admin-header">
+      <div>
+        <h1>SXP 9X SRC</h1>
+        <p>Upload and manage your hosted projects</p>
+      </div>
+      <button class="btn-sec" onclick="logout()">Sign out</button>
+    </div>
+
+    <div class="card">
+      <h3>Upload new project</h3>
+
+      <div class="fld">
+        <label>URL path</label>
+        <div class="slug-box">
+          <span class="slug-pre">yourdomain.com/</span>
+          <input type="text" id="project-slug" placeholder="my-project" oninput="validateSlug(this)">
+        </div>
+        <p class="fld-hint" id="slug-hint">Use letters, numbers, hyphens, underscores only</p>
+      </div>
+
+      <div class="fld">
+        <label>Project title</label>
+        <input type="text" id="project-title" class="inp" placeholder="My awesome project">
+      </div>
+
+      <div class="fld">
+        <label>Screenshot URL (ImgBB)</label>
+        <input type="text" id="project-screenshot" class="ss-input" placeholder="https://i.ibb.co/xxxxxx/image.png">
+        <p class="fld-hint">Direct image link for gallery thumbnail</p>
+      </div>
+
+      <div class="drop" id="dropzone" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)" onclick="document.getElementById('file-input').click()">
+        <div class="ico">
+          <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        </div>
+        <p>Drop ZIP file here</p>
+        <span>or click to browse your files</span>
+        <input type="file" id="file-input" style="display:none" accept=".zip" onchange="handleFileSelect(event)">
+      </div>
+
+      <div class="prog" id="upload-progress">
+        <div class="prog-bg"><div class="prog-bar" id="progress-bar"></div></div>
+        <p class="prog-txt" id="progress-text">Uploading...</p>
+      </div>
+
+      <div class="msg" id="upload-message"></div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+        <h3>All projects</h3>
+        <button class="btn-sec" onclick="loadProjects()">Refresh</button>
+      </div>
+      <div id="projects-list"><p class="empty">Loading projects...</p></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const API_URL = window.location.origin;
+let authToken = localStorage.getItem('ngasih_token') || '';
+
+function init() {
+  const hash = window.location.hash;
+  if (hash === '#/9x') {
+    if (authToken) showAdminDashboard();
+    else showAdminLogin();
+  } else {
+    showGallery();
+  }
+}
+
+window.addEventListener('hashchange', init);
+window.addEventListener('load', init);
+
+function showGallery() {
+  window.location.hash = '';
+  document.getElementById('gallery-view').style.display = 'block';
+  document.getElementById('admin-login').style.display = 'none';
+  document.getElementById('admin-dashboard').style.display = 'none';
+  loadGallery();
+}
+
+function loadGallery() {
+  fetch(`${API_URL}/api/projects/public`)
+  .then(r => r.json())
+  .then(d => {
+    const grid = document.getElementById('projects-grid');
+    const projects = d.projects || [];
+    if (!projects.length) {
+      grid.innerHTML = `
+        <div class="empty-state">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+          <h2>No projects yet</h2>
+          <p>Upload your first project from the admin panel</p>
+        </div>`;
+      return;
+    }
+    grid.innerHTML = projects.map((p, i) => `
+      <div class="project-card" style="animation-delay: ${i * 0.08}s">
+        <div class="thumb">
+          ${p.screenshot ? `<img src="${p.screenshot}" alt="${p.title}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">` : ''}
+          <div class="no-img" style="${p.screenshot ? 'display:none;' : ''}">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          </div>
+          <div class="overlay">
+            <div class="actions">
+              <a class="visit" href="/${p.slug}" target="_blank">
+                <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                Visit site
+              </a>
+              <a class="dl" href="${API_URL}/api/download/${p.slug}">
+                <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Source
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="info">
+          <div class="top-line">
+            <h3>${p.title}</h3>
+            <div class="status"><span class="dot"></span>Live</div>
+          </div>
+          <div class="meta">${p.date} &middot; ${p.size || 0} files</div>
+          <div class="path">/${p.slug}</div>
+        </div>
+      </div>
+    `).join('');
+  })
+  .catch(() => {
+    document.getElementById('projects-grid').innerHTML = `
+      <div class="empty-state">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+        <h2>Unable to load</h2>
+        <p>Please try again later</p>
+      </div>`;
+  });
+}
+
+function showAdminLogin() {
+  window.location.hash = '#/9x';
+  document.getElementById('gallery-view').style.display = 'none';
+  document.getElementById('admin-login').style.display = 'block';
+  document.getElementById('admin-dashboard').style.display = 'none';
+  document.getElementById('password-input').focus();
+}
+
+function showAdminDashboard() {
+  document.getElementById('gallery-view').style.display = 'none';
+  document.getElementById('admin-login').style.display = 'none';
+  document.getElementById('admin-dashboard').style.display = 'block';
+  loadProjects();
+}
+
+function login() {
+  const pwd = document.getElementById('password-input').value;
+  fetch(`${API_URL}/api/auth`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ password: pwd })
+  })
+  .then(r => r.json())
+  .then(d => {
+    if (d.success) {
+      authToken = d.token;
+      localStorage.setItem('ngasih_token', authToken);
+      showAdminDashboard();
+    } else {
+      document.getElementById('login-error').style.display = 'block';
+    }
+  });
+}
+
+function logout() {
+  localStorage.removeItem('ngasih_token');
+  authToken = '';
+  showAdminLogin();
+}
+
+function validateSlug(input) {
+  const ok = /^[a-zA-Z0-9_-]*$/.test(input.value);
+  document.getElementById('slug-hint').style.color = ok ? 'var(--text-muted)' : 'var(--danger)';
+}
+
+function handleDragOver(e) { e.preventDefault(); e.currentTarget.classList.add('on'); }
+function handleDragLeave(e) { e.currentTarget.classList.remove('on'); }
+function handleDrop(e) { e.preventDefault(); e.currentTarget.classList.remove('on'); if (e.dataTransfer.files.length) uploadFile(e.dataTransfer.files[0]); }
+function handleFileSelect(e) { if (e.target.files.length) uploadFile(e.target.files[0]); }
+
+function uploadFile(file) {
+  const slug = document.getElementById('project-slug').value.trim();
+  if (!slug) { showMsg('Enter a URL path first', 'bad'); return; }
+  if (!/^[a-zA-Z0-9_-]+$/.test(slug)) { showMsg('Invalid path format', 'bad'); return; }
+
+  const fd = new FormData();
+  fd.append('file', file);
+  fd.append('slug', slug);
+  fd.append('title', document.getElementById('project-title').value);
+  fd.append('screenshot', document.getElementById('project-screenshot').value);
+
+  const bar = document.getElementById('progress-bar');
+  const prog = document.getElementById('upload-progress');
+  prog.style.display = 'block';
+  bar.style.width = '0%';
+
+  const xhr = new XMLHttpRequest();
+  xhr.upload.onprogress = e => { if (e.lengthComputable) bar.style.width = (e.loaded / e.total * 100) + '%'; };
+  xhr.onload = () => {
+    prog.style.display = 'none';
+    const d = JSON.parse(xhr.responseText);
+    if (d.success) {
+      showMsg(`Project live at <a href="/${slug}" target="_blank" style="color:inherit;text-decoration:underline;">/${slug}</a>`, 'ok');
+      document.getElementById('project-slug').value = '';
+      document.getElementById('project-title').value = '';
+      document.getElementById('project-screenshot').value = '';
+      loadProjects();
+    } else {
+      showMsg(d.message, 'bad');
+    }
+  };
+  xhr.onerror = () => { prog.style.display = 'none'; showMsg('Upload failed', 'bad'); };
+  xhr.open('POST', `${API_URL}/api/upload`);
+  xhr.setRequestHeader('Authorization', authToken);
+  xhr.send(fd);
+}
+
+function showMsg(text, type) {
+  const el = document.getElementById('upload-message');
+  el.innerHTML = text;
+  el.className = 'msg ' + type;
+  el.style.display = 'block';
+  setTimeout(() => el.style.display = 'none', 5000);
+}
+
+function loadProjects() {
+  fetch(`${API_URL}/api/projects`, { headers: { 'Authorization': authToken } })
+  .then(r => r.json())
+  .then(d => {
+    const list = document.getElementById('projects-list');
+    if (!d.projects || !d.projects.length) {
+      list.innerHTML = '<p class="empty">No projects yet. Upload your first one above.</p>';
+      return;
+    }
+    list.innerHTML = d.projects.map(p => `
+      <div class="p-row" tabindex="0">
+        <div class="left">
+          <div class="thumb-sm">
+            ${p.screenshot ? `<img src="${p.screenshot}" alt="">` : '<div class="no-img"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div>'}
+          </div>
+          <div class="details">
+            <h4>${p.title}</h4>
+            <div class="meta">${p.date} &middot; ${p.size} files</div>
+            <div class="path">/${p.slug}</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span class="tag ${p.active ? 'on' : 'off'}">${p.active ? 'Active' : 'Disabled'}</span>
+          <div class="acts">
+            <a class="btn-sm dl" href="${API_URL}/api/download/${p.slug}" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download
+            </a>
+            <button class="btn-sm" onclick="toggleProject('${p.slug}')">${p.active ? 'Disable' : 'Enable'}</button>
+            <button class="btn-sm del" onclick="deleteProject('${p.slug}')">Delete</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  });
+}
+
+function toggleProject(slug) {
+  fetch(`${API_URL}/api/projects/${slug}/toggle`, { method: 'POST', headers: { 'Authorization': authToken } })
+  .then(() => loadProjects());
+}
+
+function deleteProject(slug) {
+  if (!confirm(`Delete "${slug}"? This cannot be undone.`)) return;
+  fetch(`${API_URL}/api/projects/${slug}`, { method: 'DELETE', headers: { 'Authorization': authToken } })
+  .then(() => loadProjects());
+}
+</script>
+
+</body>
+</html>

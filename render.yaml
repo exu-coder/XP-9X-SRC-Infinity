@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: ngasih-host
+    runtime: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ADMIN_PASSWORD
+        generateValue: true
+    disk:
+      name: projects
+      mountPath: /opt/render/project/src/projects
+      sizeGB: 1
