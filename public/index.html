@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>〔 𝐗𝐏 𝟗𝐗 𝐒𝐑𝐂 • 𝐈𝐍𝐅𝐈𝐍𝐈𝐓𝐘 〕</title>
+<title>𝐗𝐏 𝟗𝐗 𝐒𝐑𝐂 • 𝐈𝐍𝐅𝐈𝐍𝐈𝐓𝐘</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
@@ -772,7 +772,7 @@ body {
         <div class="logo-icon">
           <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
         </div>
-        <h1>〔 𝐗𝐏 𝟗𝐗 𝐒𝐑𝐂 • 𝐈𝐍𝐅𝐈𝐍𝐈𝐓𝐘 〕</h1>
+        <h1>𝐗𝐏 𝟗𝐗 𝐒𝐑𝐂 • 𝐈𝐍𝐅𝐈𝐍𝐈𝐓𝐘</h1>
       </div>
       <p>Hosted projects collection</p>
     </div>
@@ -799,7 +799,7 @@ body {
         <div class="logo-icon">
           <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
         </div>
-        <h2>〔 𝐗𝐏 𝟗𝐗 𝐒𝐑𝐂 • 𝐈𝐍𝐅𝐈𝐍𝐈𝐓𝐘 〕</h2>
+        <h2>𝐗𝐏 𝟗𝐗 𝐒𝐑𝐂 • 𝐈𝐍𝐅𝐈𝐍𝐈𝐓𝐘</h2>
         <p>Admin access</p>
       </div>
       <input type="password" id="password-input" class="inp" placeholder="Enter admin password" onkeypress="if(event.key==='Enter')login()">
@@ -819,7 +819,7 @@ body {
 
     <div class="admin-header">
       <div>
-        <h1>〔 𝐗𝐏 𝟗𝐗 𝐒𝐑𝐂 • 𝐈𝐍𝐅𝐈𝐍𝐈𝐓𝐘 〕</h1>
+        <h1>𝐗𝐏 𝟗𝐗 𝐒𝐑𝐂 • 𝐈𝐍𝐅𝐈𝐍𝐈𝐓𝐘</h1>
         <p>Upload and manage your hosted projects</p>
       </div>
       <button class="btn-sec" onclick="logout()">Sign out</button>
@@ -846,6 +846,24 @@ body {
         <label>Screenshot URL (ImgBB)</label>
         <input type="text" id="project-screenshot" class="ss-input" placeholder="https://i.ibb.co/xxxxxx/image.png">
         <p class="fld-hint">Direct image link for gallery thumbnail</p>
+      </div>
+
+      <div class="fld">
+        <label>Description</label>
+        <textarea id="project-desc" class="ss-input" rows="3" placeholder="Brief description of your project..." style="resize:vertical;"></textarea>
+        <p class="fld-hint">Short description shown on project card</p>
+      </div>
+
+      <div class="fld">
+        <label>External URL</label>
+        <input type="text" id="project-url" class="ss-input" placeholder="https://github.com/yourname/project">
+        <p class="fld-hint">GitHub repo, demo link, or any external URL</p>
+      </div>
+
+      <div class="fld">
+        <label>Source Download URL</label>
+        <input type="text" id="project-src-url" class="ss-input" placeholder="https://github.com/yourname/project/archive/refs/heads/main.zip">
+        <p class="fld-hint">Direct link to download source code (ZIP)</p>
       </div>
 
       <div class="drop" id="dropzone" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)" onclick="document.getElementById('file-input').click()">
@@ -928,7 +946,7 @@ function loadGallery() {
                 <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                 Visit site
               </a>
-              <a class="dl" href="${API_URL}/api/download/${p.slug}">
+              <a class="dl" href="${p.srcDownloadUrl || API_URL + '/api/download/' + p.slug}">
                 <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                 Source
               </a>
@@ -941,6 +959,7 @@ function loadGallery() {
             <div class="status"><span class="dot"></span>Live</div>
           </div>
           <div class="meta">${p.date} &middot; ${p.size || 0} files</div>
+          ${p.description ? `<div style="font-size:13px;color:var(--text-muted);margin-top:6px;line-height:1.4;">${p.description}</div>` : ''}
           <div class="path">/${p.slug}</div>
         </div>
       </div>
@@ -1016,6 +1035,9 @@ function uploadFile(file) {
   fd.append('slug', slug);
   fd.append('title', document.getElementById('project-title').value);
   fd.append('screenshot', document.getElementById('project-screenshot').value);
+  fd.append('description', document.getElementById('project-desc').value);
+  fd.append('externalUrl', document.getElementById('project-url').value);
+  fd.append('srcDownloadUrl', document.getElementById('project-src-url').value);
 
   const bar = document.getElementById('progress-bar');
   const prog = document.getElementById('upload-progress');
@@ -1032,6 +1054,9 @@ function uploadFile(file) {
       document.getElementById('project-slug').value = '';
       document.getElementById('project-title').value = '';
       document.getElementById('project-screenshot').value = '';
+      document.getElementById('project-desc').value = '';
+      document.getElementById('project-url').value = '';
+      document.getElementById('project-src-url').value = '';
       loadProjects();
     } else {
       showMsg(d.message, 'bad');
@@ -1068,14 +1093,16 @@ function loadProjects() {
           </div>
           <div class="details">
             <h4>${p.title}</h4>
+            ${p.description ? `<div style="font-size:12px;color:var(--text-muted);margin:2px 0;">${p.description}</div>` : ''}
             <div class="meta">${p.date} &middot; ${p.size} files</div>
             <div class="path">/${p.slug}</div>
+            ${p.externalUrl ? `<a href="${p.externalUrl}" target="_blank" style="font-size:12px;color:var(--accent);text-decoration:none;">External link &rarr;</a>` : ''}
           </div>
         </div>
         <div style="display:flex;align-items:center;gap:12px;">
           <span class="tag ${p.active ? 'on' : 'off'}">${p.active ? 'Active' : 'Disabled'}</span>
           <div class="acts">
-            <a class="btn-sm dl" href="${API_URL}/api/download/${p.slug}" target="_blank">
+            <a class="btn-sm dl" href="${p.srcDownloadUrl || API_URL + '/api/download/' + p.slug}" target="_blank">
               <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               Download
             </a>
