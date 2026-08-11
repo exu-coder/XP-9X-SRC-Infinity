@@ -837,6 +837,21 @@ body {
   <meta name="twitter:title" content="𝐗𝐏 𝟗𝐗 𝐒𝐑𝐂 • 𝐈𝐍𝐅𝐈𝐍𝐈𝐓𝐘">
   <meta name="twitter:description" content="Explore amazing projects hosted on XP 9X SRC Infinity.">
   <meta name="twitter:image" content="">
+  <!-- Favicon / Logo -->
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/favicon.png">
+  <link rel="shortcut icon" href="/favicon.png">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="𝐗𝐏 𝟗𝐗 𝐒𝐑𝐂 • 𝐈𝐍𝐅𝐈𝐍𝐈𝐓𝐘 - Hosted Projects">
+  <meta property="og:description" content="Explore amazing projects hosted on XP 9X SRC Infinity. Click, discover, and share.">
+  <meta property="og:image" content="">
+  <meta property="og:url" content="">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="𝐗𝐏 𝟗𝐗 𝐒𝐑𝐂 • 𝐈𝐍𝐅𝐈𝐍𝐈𝐓𝐘">
+  <meta name="twitter:description" content="Explore amazing projects hosted on XP 9X SRC Infinity.">
+  <meta name="twitter:image" content="">
 </head>
 <body>
 
@@ -1310,6 +1325,35 @@ document.getElementById('edit-modal').addEventListener('click', function(e) {
             const p = (d.projects || []).find(x => x.slug === slug);
             if (p) {
               document.title = p.title + ' | 𝐗𝐏 𝟗𝐗 𝐒𝐑𝐂 • 𝐈𝐍𝐅𝐈𝐍𝐈𝐓𝐘';
+              const setMeta = (prop, val) => {
+                let tag = document.querySelector('meta[property="' + prop + '"]');
+                if (tag) tag.setAttribute('content', val);
+              };
+              setMeta('og:title', p.title);
+              setMeta('og:description', (p.description || '').replace(/<br>/g, '\n').substring(0, 200));
+              setMeta('og:url', window.location.href);
+              if (p.screenshot) {
+                setMeta('og:image', p.screenshot);
+                const tw = document.querySelector('meta[name="twitter:image"]');
+                if (tw) tw.setAttribute('content', p.screenshot);
+              }
+            }
+          });
+      }
+    })();
+  </script>
+  <script>
+    // Dynamic Open Graph tags for project pages
+    (function() {
+      const path = window.location.pathname;
+      const slug = path.replace(/^\//, '');
+      if (slug && slug !== '' && !path.includes('/admin')) {
+        fetch('/api/projects')
+          .then(r => r.json())
+          .then(d => {
+            const p = (d.projects || []).find(x => x.slug === slug);
+            if (p) {
+              document.title = p.title + ' | Ð¡Ð Ð¡ • INFINITY';
               const setMeta = (prop, val) => {
                 let tag = document.querySelector('meta[property="' + prop + '"]');
                 if (tag) tag.setAttribute('content', val);
