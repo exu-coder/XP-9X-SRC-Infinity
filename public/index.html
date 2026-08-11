@@ -827,6 +827,16 @@ body {
   color: var(--text);
 }
 </style>
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="𝐗𝐏 𝟗𝐗 𝐒𝐑𝐂 • 𝐈𝐍𝐅𝐈𝐍𝐈𝐓𝐘 - Hosted Projects">
+  <meta property="og:description" content="Explore amazing projects hosted on XP 9X SRC Infinity. Click, discover, and share.">
+  <meta property="og:image" content="">
+  <meta property="og:url" content="">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="𝐗𝐏 𝟗𝐗 𝐒𝐑𝐂 • 𝐈𝐍𝐅𝐈𝐍𝐈𝐓𝐘">
+  <meta name="twitter:description" content="Explore amazing projects hosted on XP 9X SRC Infinity.">
+  <meta name="twitter:image" content="">
 </head>
 <body>
 
@@ -1001,8 +1011,11 @@ function loadGallery() {
     }
     grid.innerHTML = projects.map((p, i) => `
       <div class="project-card" style="animation-delay: ${i * 0.08}s">
-        <div class="thumb">
-          ${p.screenshot ? `<img src="${p.screenshot}" alt="${p.title}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">` : ''}
+        <div class="thumb" style="position:relative;overflow:hidden;">
+          ${p.screenshot ? `
+            <img src="${p.screenshot}" alt="${p.title}" loading="lazy" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.parentElement.querySelector('.preview-frame').style.display='block';this.parentElement.querySelector('.no-img').style.display='flex';">
+          ` : ''}
+          <iframe class="preview-frame" src="/${p.slug}" loading="lazy" sandbox="" style="${p.screenshot ? 'display:none;' : ''}width:200%;height:200%;transform:scale(0.5);transform-origin:top left;border:none;position:absolute;top:0;left:0;pointer-events:none;" onload="this.parentElement.querySelector('.no-img')?.style?.display='none'" onerror="this.style.display='none';this.parentElement.querySelector('.no-img').style.display='flex';"></iframe>
           <div class="no-img" style="${p.screenshot ? 'display:none;' : ''}">
             <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
           </div>
@@ -1285,5 +1298,34 @@ document.getElementById('edit-modal').addEventListener('click', function(e) {
     </div>
   </div>
 </div>
+  <script>
+    // Dynamic Open Graph tags for project pages
+    (function() {
+      const path = window.location.pathname;
+      const slug = path.replace(/^\//, '');
+      if (slug && slug !== '' && !path.includes('/admin')) {
+        fetch('/api/projects')
+          .then(r => r.json())
+          .then(d => {
+            const p = (d.projects || []).find(x => x.slug === slug);
+            if (p) {
+              document.title = p.title + ' | 𝐗𝐏 𝟗𝐗 𝐒𝐑𝐂 • 𝐈𝐍𝐅𝐈𝐍𝐈𝐓𝐘';
+              const setMeta = (prop, val) => {
+                let tag = document.querySelector('meta[property="' + prop + '"]');
+                if (tag) tag.setAttribute('content', val);
+              };
+              setMeta('og:title', p.title);
+              setMeta('og:description', (p.description || '').replace(/<br>/g, '\n').substring(0, 200));
+              setMeta('og:url', window.location.href);
+              if (p.screenshot) {
+                setMeta('og:image', p.screenshot);
+                const tw = document.querySelector('meta[name="twitter:image"]');
+                if (tw) tw.setAttribute('content', p.screenshot);
+              }
+            }
+          });
+      }
+    })();
+  </script>
 </body>
 </html>
