@@ -1025,7 +1025,7 @@ function loadGallery() {
             <div class="status"><span class="dot"></span>Live</div>
           </div>
           <div class="meta">${p.date} &middot; ${p.size || 0} files</div>
-          ${p.description ? `<div style="font-size:13px;color:var(--text-muted);margin-top:6px;line-height:1.4;">${p.description}</div>` : ''}
+          ${p.description ? `<div style="font-size:13px;color:var(--text-muted);margin-top:6px;line-height:1.4;">${p.description.replace(/\n/g, '<br>')}</div>` : ''}
           <div class="path">/${p.slug}</div>
         </div>
       </div>
@@ -1159,7 +1159,7 @@ function loadProjects() {
           </div>
           <div class="details">
             <h4>${p.title}</h4>
-            ${p.description ? `<div style="font-size:12px;color:var(--text-muted);margin:2px 0;">${p.description}</div>` : ''}
+            ${p.description ? `<div style="font-size:12px;color:var(--text-muted);margin:2px 0;">${p.description.replace(/\n/g, '<br>')}</div>` : ''}
             <div class="meta">${p.date} &middot; ${p.size} files</div>
             <div class="path">/${p.slug}</div>
             ${p.externalUrl ? `<a href="${p.externalUrl}" target="_blank" style="font-size:12px;color:var(--accent);text-decoration:none;">External link &rarr;</a>` : ''}
